@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Calculadora Completa</title>
+    <title>Suma y Resta con Colores</title>
     <style>
         .container {
             text-align: center;
@@ -23,11 +23,12 @@
         .input-container input[type="text"] {
             width: 150px;
         }
-        /* Un poco de margen entre botones para que no se peguen */
+        /* Estilo base para que los botones se vean mejor separados */
         input[type="button"] {
-            margin: 5px;
+            margin-top: 10px;
             padding: 5px 10px;
             cursor: pointer;
+            font-weight: bold;
         }
     </style>
 </head>
@@ -35,7 +36,7 @@
 
 <div class="container">
     <div class="content">
-        <h2>Calculadora de dos números</h2>
+        <h2>Calculadora básica</h2>
 
         <form>
             <div class="input-container">
@@ -46,29 +47,43 @@
                 <label for="num2">Segundo número:</label>
                 <input type="text" id="num2">
             </div>
-
-            <input type="button" value="Calcular suma" style="background-color: green; color: white;" onclick="calcularSuma()">
-            <input type="button" value="Calcular resta" style="background-color: red; color: white;" onclick="calcularResta()">
             
-            <input type="button" value="Calcular multiplicación" onclick="calcularProducto()">
-            <input type="button" value="Calcular división" onclick="calcularCociente()">
+            <input type="button" value="Calcular suma" style="background-color: green; color: white;" onclick="calcularSuma()">
+            
+            <input type="button" value="Calcular resta" style="background-color: red; color: white;" onclick="calcularResta()">
         </form>
 
-        <div id="resultado" style="margin-top: 20px; font-weight: bold;"></div>
+        <div id="resultado" style="margin-top: 20px;"></div>
     </div>
 </div>
 
 <script>
-    // Función auxiliar para obtener números
-    function obtenerNumeros() {
-        var n1 = parseFloat(document.getElementById("num1").value);
-        var n2 = parseFloat(document.getElementById("num2").value);
-        return [n1, n2];
+// Función SUMA
+function calcularSuma() {
+    var num1 = parseFloat(document.getElementById("num1").value);
+    var num2 = parseFloat(document.getElementById("num2").value);
+
+    if (!isNaN(num1) && !isNaN(num2)) {
+        var suma = num1 + num2;
+        document.getElementById("resultado").innerHTML = "El resultado de la suma es: " + suma;
+    } else {
+        document.getElementById("resultado").innerHTML = "Por favor, ingrese dos números válidos.";
     }
+}
 
-    // 1. SUMA
-    function calcularSuma() {
-        var numeros = obtenerNumeros();
-        if (!isNaN(numeros[0]) && !isNaN(numeros[1])) {
-            var resultado = numeros[0] + numeros[1];
+// Función RESTA (Necesaria para tener el botón rojo)
+function calcularResta() {
+    var num1 = parseFloat(document.getElementById("num1").value);
+    var num2 = parseFloat(document.getElementById("num2").value);
 
+    if (!isNaN(num1) && !isNaN(num2)) {
+        var resta = num1 - num2;
+        document.getElementById("resultado").innerHTML = "El resultado de la resta es: " + resta;
+    } else {
+        document.getElementById("resultado").innerHTML = "Por favor, ingrese dos números válidos.";
+    }
+}
+</script>
+
+</body>
+</html>
