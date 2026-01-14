@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Suma y Resta con Colores</title>
+    <title>Suma, Resta y División</title>
     <style>
         .container {
             text-align: center;
@@ -23,12 +23,13 @@
         .input-container input[type="text"] {
             width: 150px;
         }
-        /* Estilo base para que los botones se vean mejor separados */
+        /* Estilo base para los botones */
         input[type="button"] {
             margin-top: 10px;
             padding: 5px 10px;
             cursor: pointer;
             font-weight: bold;
+            margin-right: 5px; /* Separación entre botones */
         }
     </style>
 </head>
@@ -51,6 +52,8 @@
             <input type="button" value="Calcular suma" style="background-color: green; color: white;" onclick="calcularSuma()">
             
             <input type="button" value="Calcular resta" style="background-color: red; color: white;" onclick="calcularResta()">
+
+            <input type="button" value="Calcular división" onclick="calcularCociente()">
         </form>
 
         <div id="resultado" style="margin-top: 20px;"></div>
@@ -71,7 +74,7 @@ function calcularSuma() {
     }
 }
 
-// Función RESTA (Necesaria para tener el botón rojo)
+// Función RESTA
 function calcularResta() {
     var num1 = parseFloat(document.getElementById("num1").value);
     var num2 = parseFloat(document.getElementById("num2").value);
@@ -79,6 +82,23 @@ function calcularResta() {
     if (!isNaN(num1) && !isNaN(num2)) {
         var resta = num1 - num2;
         document.getElementById("resultado").innerHTML = "El resultado de la resta es: " + resta;
+    } else {
+        document.getElementById("resultado").innerHTML = "Por favor, ingrese dos números válidos.";
+    }
+}
+
+// NUEVO: Función DIVISIÓN (COCIENTE)
+function calcularCociente() {
+    var num1 = parseFloat(document.getElementById("num1").value);
+    var num2 = parseFloat(document.getElementById("num2").value);
+
+    if (!isNaN(num1) && !isNaN(num2)) {
+        if (num2 === 0) {
+            document.getElementById("resultado").innerHTML = "No se puede dividir por cero.";
+        } else {
+            var division = num1 / num2;
+            document.getElementById("resultado").innerHTML = "El resultado de la división es: " + division;
+        }
     } else {
         document.getElementById("resultado").innerHTML = "Por favor, ingrese dos números válidos.";
     }
